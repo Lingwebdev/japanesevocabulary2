@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japanese Vocabulary Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="eyebrow">JAPANESE VOCABULARY PRACTICE</div>
+        <h1 id="page-title">Guess the Meaning</h1>
+      </div>
+      <label class="mode-picker">
+        <span class="sr-only">Choose a game</span>
+        <select id="mode-select">
+          <option value="guess">Guess the Meaning</option>
+          <option value="matching">Matching Game</option>
+        </select>
+      </label>
+    </header>
+
+    <section id="guess-page" class="practice-panel">
+      <p class="intro">Look at each word in Hiragana and try to remember its meaning.</p>
+      <div class="round-heading">
+        <span class="round-label">YOUR WORDS</span>
+        <span class="word-count">3 words</span>
+      </div>
+      <div id="word-cards" class="word-grid" aria-live="polite"></div>
+      <div class="actions">
+        <button id="choose-button" class="button button-secondary" type="button">↻ Choose Three Hiraganas</button>
+        <button id="show-button" class="button button-primary" type="button">◉ Show Meanings</button>
+        <button id="guess-auto-button" class="button button-auto" type="button" aria-pressed="false">▶ Auto Play: Off</button>
+      </div>
+      <p id="guess-status" class="status" aria-live="polite">Think about the meanings before revealing the answers.</p>
+    </section>
+
+    <section id="matching-page" class="practice-panel" hidden>
+      <p class="intro">Connect each Hiragana to its matching Kanji. Select a word on the left, then select its match on the right.</p>
+      <div class="match-heading">
+        <span class="round-label">HIRAGANA</span>
+        <span class="round-label">KANJI</span>
+      </div>
+      <div id="matching-board" class="matching-board">
+        <svg id="match-lines" class="match-lines" aria-hidden="true"></svg>
+        <div id="hiragana-list" class="match-column"></div>
+        <div id="kanji-list" class="match-column"></div>
+      </div>
+      <div class="actions">
+        <button id="new-round-button" class="button button-secondary" type="button">↻ New Match Round</button>
+        <button id="check-button" class="button button-primary" type="button">✓ Check Answer</button>
+        <button id="match-auto-button" class="button button-auto" type="button" aria-pressed="false">▶ Auto Play: Off</button>
+      </div>
+      <p id="match-status" class="status" aria-live="polite">Make all five matches, then check your answers.</p>
+    </section>
+
+    <footer>Japanese Vocabulary Practice</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
